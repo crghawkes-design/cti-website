@@ -38,7 +38,7 @@ SOURCES = [
 ]
 SHOWN = [s for s in SOURCES if s["show"]]
 TRADEMARKS = ["Garmin", "Garmin Connect"] + [s["name"] for s in SHOWN if s["id"] not in ("weather", "garmin")] + ["Apple", "Mac", "macOS"]
-TM_OWNERS = "Garmin and Garmin Connect are trademarks of Garmin Ltd. or its subsidiaries; Apple, Mac and macOS are trademarks of Apple Inc."
+TM_OWNERS = "Garmin and Garmin Connect are trademarks of Garmin Ltd. or its subsidiaries; Apple, Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions."
 
 NAV = [("/features/", "Features"), ("/how-it-works/", "How it works"), ("/sources/", "Data sources"), ("/about/", "About"), ("/faq/", "FAQ")]
 e = html.escape
