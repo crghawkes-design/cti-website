@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16b3a5"/>
+      <stop offset="1" stop-color="#0a6a62"/>
+    </linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".10"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+  </defs>
+  <!-- macOS-style tile with shadow room -->
+  <rect x="100" y="112" width="824" height="824" rx="185" fill="#000" opacity=".28"/>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  <g clip-path="url(#tile)">
+    <!-- grid -->
+    <g stroke="#ffffff" stroke-opacity=".07" stroke-width="4">
+      <line x1="100" y1="420" x2="924" y2="420"/><line x1="100" y1="560" x2="924" y2="560"/><line x1="100" y1="700" x2="924" y2="700"/>
+    </g>
+    <!-- weekly bars -->
+    <g fill="#063f3a" fill-opacity=".45">
+      <rect x="196" y="736" width="56" height="110" rx="10"/>
+      <rect x="282" y="706" width="56" height="140" rx="10"/>
+      <rect x="368" y="752" width="56" height="94" rx="10"/>
+      <rect x="454" y="680" width="56" height="166" rx="10"/>
+      <rect x="540" y="716" width="56" height="130" rx="10"/>
+      <rect x="626" y="660" width="56" height="186" rx="10"/>
+      <rect x="712" y="690" width="56" height="156" rx="10"/>
+      <rect x="798" y="632" width="56" height="214" rx="10" fill="#063f3a" fill-opacity=".75"/>
+    </g>
+    <!-- rising fitness curve -->
+    <path d="M160 610 C 280 590, 330 520, 430 520 S 600 470, 680 400 S 820 300, 880 270 L 924 270 L 924 924 L 160 924 Z" fill="url(#area)"/>
+    <path d="M160 610 C 280 590, 330 520, 430 520 S 600 470, 680 400 S 820 300, 880 270" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round"/>
+    <!-- heart-rate pulse -->
+    <path d="M180 330 H 330 L 370 250 L 420 420 L 465 290 L 495 330 H 560" fill="none" stroke="#063f3a" stroke-opacity=".7" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="880" cy="270" r="30" fill="#ffffff" stroke="#0b7d74" stroke-width="12"/>
+    <rect x="100" y="100" width="824" height="824" fill="url(#shine)"/>
+  </g>
+  <!-- brand mark: slanted bar -->
+  <rect x="740" y="160" width="46" height="110" rx="8" fill="#ffffff" transform="skewX(-12) translate(40 0)"/>
+</svg>
