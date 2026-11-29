@@ -126,7 +126,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, nav_current=None):
     <div><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="mailto:{EMAIL}">Contact</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/legal/">Legal notice and terms</a></li></ul></div>
   </div>
-  <div class="fine"><span>© {YEAR} {FOUNDER}. All rights reserved. Made in Switzerland.</span><span>Training insights, not medical advice.</span></div>
+  <div class="fine"><span>© {YEAR} {NAME}. All rights reserved. Made in Switzerland.</span><span>Training insights, not medical advice.</span></div>
   <p class="tm">{e(TM_OWNERS)} Other names are trademarks of their respective owners. {NAME} is an independent app and is not affiliated with, endorsed by or sponsored by any of them. Screenshots show invented demo data.</p>
 </div></footer>
 <script src="/assets/js/site.js" defer></script>
@@ -540,7 +540,7 @@ def legal():
 <p>Screenshots on this website show invented demo data, not a real person's data.</p>
 
 <h2>Copyright</h2>
-<p>© {YEAR} {FOUNDER}. The content of this website, including text, design and images, is protected by copyright. Please don't copy it without permission.</p>
+<p>© {YEAR} {NAME}. The content of this website, including text, design and images, is protected by copyright. Please don't copy it without permission.</p>
 
 <h2>Applicable law</h2>
 <p>These terms and this website are governed by Swiss law, excluding its conflict-of-law rules. Where the law allows, the courts at the registered address of the proprietor have jurisdiction. Mandatory consumer protection rules of your country of residence still apply.</p>
