@@ -10,9 +10,11 @@ Key facts:
 - Not a medical device: general training and wellness insights only.
 - Availability and price: in private testing; no price yet. Contact: hello@consolidatedtraininginsights.com.
 - Independence: not affiliated with or endorsed by any of the services it connects to.
+- What sets it apart: Every ride, every night's sleep, every source: one honest picture of your training, kept on your own Mac. Every source in one place, each ride counted once; Training and recovery, read together; Your data stays on your Mac; No lock-in to one ecosystem; It reads, it doesn't take over; Your whole picture as an athlete.
 
 ## Pages
 - [Home](https://consolidatedtraininginsights.com/): overview of the app
+- [Why CTI](https://consolidatedtraininginsights.com/why-cti/): what sets it apart from single-service apps
 - [Features](https://consolidatedtraininginsights.com/features/): every feature with screenshots (demo data)
 - [How it works](https://consolidatedtraininginsights.com/how-it-works/): local processing, what leaves the Mac, and how the numbers are calculated
 - [Data sources](https://consolidatedtraininginsights.com/sources/)

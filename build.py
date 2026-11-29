@@ -40,7 +40,7 @@ SHOWN = [s for s in SOURCES if s["show"]]
 TRADEMARKS = ["Garmin", "Garmin Connect"] + [s["name"] for s in SHOWN if s["id"] not in ("weather", "garmin")] + ["Apple", "Mac", "macOS"]
 TM_OWNERS = "Garmin and Garmin Connect are trademarks of Garmin Ltd. or its subsidiaries; Apple, Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions."
 
-NAV = [("/features/", "Features"), ("/how-it-works/", "How it works"), ("/sources/", "Data sources"), ("/about/", "About"), ("/faq/", "FAQ")]
+NAV = [("/why-cti/", "Why CTI"), ("/features/", "Features"), ("/how-it-works/", "How it works"), ("/sources/", "Data sources"), ("/about/", "About"), ("/faq/", "FAQ")]
 e = html.escape
 
 
@@ -199,6 +199,30 @@ CONTACT = f"""
 </section>"""
 
 
+# Why CTI: what it does that single-service apps don't. Kept to what CTI does; no claims about named services
+# (only those in SHOWN may be named, and only as data sources).
+WHY_LINE = "Every ride, every night's sleep, every source: one honest picture of your training, kept on your own Mac."
+WHY = [
+    ("Every source in one place, each ride counted once",
+     "Your rides, health data and plans come together in one calendar and one set of totals, from the services you already use. "
+     "When the same ride reaches more than one service, CTI recognises it and counts it once, so your weekly hours and distances are right."),
+    ("Training and recovery, read together",
+     "Most apps are strong on one side: training load, or sleep and recovery. CTI puts load, HRV, sleep and your own notes side by side, "
+     "including days you were ill or injured, so you can see how they affect each other."),
+    ("Your data stays on your Mac",
+     "There's no CTI cloud and no account. Your data is downloaded into a folder you own, and your sign-ins are kept in the macOS Keychain. "
+     "A good fit if you care about privacy, as many riders in Switzerland and the EU do."),
+    ("No lock-in to one ecosystem",
+     "Plan a workout once and send it to your bike computer or save it as a Garmin workout file. Keep a library of workouts ready to drop onto any day. "
+     "Change devices or services without starting again."),
+    ("It reads, it doesn't take over",
+     "CTI never changes anything in the services you connect, and your edits stay on your Mac. "
+     "It's safe to use alongside whatever you or your coach already use."),
+    ("Your whole picture as an athlete",
+     "Bike maintenance, distance per bike, events, goals, weight and fitness age sit next to your training, instead of in separate apps."),
+]
+
+
 def home():
     tiles = [
         ("wide", "today", "Readiness today", "One look in the morning: how recovered you are from last night's HRV, sleep and resting heart rate, "
@@ -244,6 +268,7 @@ def home():
       <div class="reveal"><div class="num">2</div><h3>What it means today</h3><p>Plain-language readings against your own normal: are you recovered, is your training working, what's holding your sleep back.</p></div>
       <div class="reveal"><div class="num">3</div><h3>Yours alone</h3><p>Everything runs on your Mac. No account, no cloud, no tracking. Your data stays in a folder you choose.</p></div>
     </div>
+    <p class="reveal" style="margin-top:40px"><a class="link" href="/why-cti/">Why CTI is different</a></p>
   </div>
 </section>
 
@@ -445,6 +470,23 @@ def sources():
     write("/sources/", page("/sources/", "Data sources: Garmin Connect, Elevate and weather", "CTI imports your activities and health data from Garmin Connect, reads ride history from Elevate and adds weather, counting each ride once.", body, None, [("/sources/", "Data sources")], "/sources/"))
 
 
+def why():
+    items = "".join(f'<li class="reveal"><h3>{e(t)}</h3><p>{e(p)}</p></li>' for t, p in WHY)
+    body = f"""
+<section class="page-head"><div class="narrow reveal">
+  <p class="eyebrow">Why CTI</p><h1>One picture of your training.<br><span>On top of the services you use.</span></h1>
+  <p class="lead">{NAME} brings all your training and health data together on your own Mac. Each service you use shows its own slice of your data. CTI isn't another platform to move to: it sits on top of the ones you have.</p>
+</div></section>
+<section class="alt"><div class="wrap">
+  <ol class="steps three">{items}</ol>
+  <p class="center reveal lead" style="margin-top:48px"><b>{e(WHY_LINE)}</b></p>
+</div></section>
+{CONTACT}"""
+    write("/why-cti/", page("/why-cti/", "Why CTI: one picture of all your training data, on your Mac",
+                            "What sets Consolidated Training Insights apart: every source in one place with each ride counted once, training and recovery read together, data kept on your Mac, and no lock-in.",
+                            body, [{"@type": "WebPage", "name": "Why CTI", "about": {"@id": SITE + "/#app"}}], [("/why-cti/", "Why CTI")], "/why-cti/"))
+
+
 def about():
     # DRAFT: Chris to edit. Kept to what's known; no invented races, results or numbers.
     body = f"""
@@ -550,7 +592,7 @@ def legal():
 
 
 def extras():
-    pages = ["/", "/features/", "/how-it-works/", "/sources/", "/about/", "/faq/", "/privacy/", "/legal/"]
+    pages = ["/", "/why-cti/", "/features/", "/how-it-works/", "/sources/", "/about/", "/faq/", "/privacy/", "/legal/"]
     sm = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{UPDATED}</lastmod><priority>{'1.0' if p == '/' else '0.8' if p in pages[1:6] else '0.3'}</priority></url>\n" for p in pages)
     open(os.path.join(OUT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
     # search engines and AI assistants are welcome: the site is public information about the app
@@ -571,9 +613,11 @@ Key facts:
 - Not a medical device: general training and wellness insights only.
 - Availability and price: in private testing; no price yet. Contact: {EMAIL}.
 - Independence: not affiliated with or endorsed by any of the services it connects to.
+- What sets it apart: {WHY_LINE} {'; '.join(t for t, _ in WHY)}.
 
 ## Pages
 - [Home]({SITE}/): overview of the app
+- [Why CTI]({SITE}/why-cti/): what sets it apart from single-service apps
 - [Features]({SITE}/features/): every feature with screenshots (demo data)
 - [How it works]({SITE}/how-it-works/): local processing, what leaves the Mac, and how the numbers are calculated
 - [Data sources]({SITE}/sources/)
@@ -604,6 +648,6 @@ if __name__ == "__main__":
     shutil.copy(os.path.join(HERE, "src/site.css"), os.path.join(OUT, "assets/css/site.css"))
     shutil.copy(os.path.join(HERE, "src/site.js"), os.path.join(OUT, "assets/js/site.js"))
     sizes()
-    for f in (home, features, how, sources, about, faq, privacy, legal, extras):
+    for f in (home, why, features, how, sources, about, faq, privacy, legal, extras):
         f()
     print("built", OUT)
