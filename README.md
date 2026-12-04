@@ -46,9 +46,6 @@ If you also buy the .ch domain, forward it to https://consolidatedtraininginsigh
 - Google Search Console and Bing Webmaster Tools: add the domain and submit `https://consolidatedtraininginsights.com/sitemap.xml`.
 - `docs/llms.txt` summarises the product for AI assistants; keep it in step with the site when features change.
 
-## Brand and legal rules followed
+## Brand and legal rules
 
-- Garmin: plain-text factual mentions only ("imports your activities from Garmin Connect"); no Garmin logos or "Works with Garmin" badge (that needs Garmin's approval).
-- Strava, TrainingPeaks, Oura, Polar and Wahoo are not mentioned. Their terms restrict marketing use (logos, endorsement wording, written consent); add them only after checking each company's current terms. Flags in `SOURCES` in `build.py` switch a source on.
-- Avoid other companies' trademarked metric names (for example TSS, Normalized Power) in the copy.
-- No medical claims: training and wellness insights only; the disclaimer is in the footer and the legal notice.
+The rules (which companies may be named, trademarks, medical and comparative claims, privacy) are in `CLAUDE.md`, the master copy.
