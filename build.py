@@ -14,10 +14,12 @@ SITE = "https://consolidatedtraininginsights.com"
 NAME = "Consolidated Training Insights"
 SHORT = "CTI"
 FOUNDER = "Chris Hawkes"
+COFOUNDER = "Chris Easton"
+FOUNDERS = f"{FOUNDER} and {COFOUNDER}"
 EMAIL = "hello@consolidatedtraininginsights.com"
 PRIVACY_EMAIL = EMAIL   # one mailbox for now (Infomaniak kSuite)
 # Shown in the legal notice and privacy policy. Country only for now (no street address published yet).
-ADDRESS = ["Chris Hawkes", "Switzerland"]
+ADDRESS = [FOUNDERS, "Switzerland"]
 UPDATED = date.today().isoformat()
 YEAR = date.today().year
 STATUS = "CTI is in private testing on the Mac."
@@ -50,7 +52,8 @@ def esc_json(o):
 
 def org():
     return {"@type": "Organization", "@id": SITE + "/#org", "name": NAME, "alternateName": SHORT, "url": SITE + "/", "logo": SITE + "/assets/img/icon-512.png",
-            "email": EMAIL, "founder": {"@type": "Person", "@id": SITE + "/#founder", "name": FOUNDER, "jobTitle": "Founder", "url": SITE + "/about/"},
+            "email": EMAIL, "founder": [{"@type": "Person", "@id": SITE + "/#founder", "name": FOUNDER, "jobTitle": "Co-founder", "url": SITE + "/about/"},
+                        {"@type": "Person", "@id": SITE + "/#cofounder", "name": COFOUNDER, "jobTitle": "Co-founder", "url": SITE + "/about/"}],
             "address": {"@type": "PostalAddress", "addressCountry": "CH"}}
 
 
@@ -176,7 +179,7 @@ FAQ = [
     ("Does CTI use my data to train AI models?",
      "No. Your data stays on your Mac and isn't sent to us or used to train any model."),
     ("Who makes CTI?",
-     f"CTI is made by {FOUNDER}, a cyclist based in Switzerland, as an independent product. It isn't affiliated with any of the services it connects to."),
+     f"CTI is made by {FOUNDERS}, cyclists based in Switzerland, as an independent product. It isn't affiliated with any of the services it connects to."),
 ]
 
 
@@ -325,7 +328,7 @@ def home():
   <div class="founder reveal">
     <div class="avatar" aria-hidden="true">CH</div>
     <div><blockquote>“I had more training data than ever and less idea what it meant for today’s ride. So I built the app I wanted: one picture, on my own Mac.”</blockquote>
-      <cite>{FOUNDER}, founder · <a href="/about/">Read the story</a></cite></div>
+      <cite>{FOUNDER}, co-founder · <a href="/about/">Read the story</a></cite></div>
   </div>
 </section>
 
@@ -499,13 +502,20 @@ def about():
   <p>So I built the app I wanted. {NAME} brings my rides, recovery and sleep together in one place and turns them into a short, clear read: am I recovered, is my training working, what's holding my sleep back, and what should I ride today.</p>
   <p>Two things mattered to me from the start. First, it should compare me with myself, not with an average rider. Second, my data should stay mine. CTI runs on my own Mac, keeps everything in a folder I choose, and doesn't send anything to a server of mine, because there isn't one.</p>
   <p>CTI is now in private testing with other riders. If you'd like to try it, or just tell me what you'd want from it, I'd love to hear from you at <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-  <p><strong>{FOUNDER}</strong><br>Founder, {NAME}</p>
+  <p><strong>{FOUNDER}</strong><br>Co-founder, {NAME}</p>
+  <div class="avatar" aria-hidden="true" style="margin:72px auto 40px">CE</div>
+  <p>Hi, I’m {COFOUNDER}. I’m a Brit living in Switzerland and a probably overenthusiastic amateur cyclist. Three years ago, I decided to get fit for 50. I started working with a coach, got into structured training, and reached my goal. These days, I want to stay fit and enjoy my time on the bike. But, I still always have one more question. What if I go hard today? How will that affect the rest of my week?</p>
+  <p>Chris and I talked about those questions on a ride. I’d been playing around with AI, feeding it data from a few different apps and comparing its suggestions with what I’d learned from working with a coach. After a while, I was using it to look back at my rides and decide what to do the following week.</p>
+  <p>Those conversations became CTI, and Chris built the app. What I wanted then is still what I want now. When I get back from a ride and start wondering “What if?”, I want an answer that takes into account how I’ve been training and helps me decide what to ride next.</p>
+  <p><strong>{COFOUNDER}</strong><br>Co-founder, {NAME}</p>
 </div></section>
 {CONTACT}"""
-    person = {"@type": "AboutPage", "mainEntity": {"@id": SITE + "/#founder"}}
-    write("/about/", page("/about/", f"About CTI and founder {FOUNDER}",
-                          f"{NAME} is made by {FOUNDER}, a cyclist in Switzerland, as an independent Mac app that keeps training data private.",
-                          body, [person, {"@type": "Person", "@id": SITE + "/#founder", "name": FOUNDER, "jobTitle": "Founder",
+    person = {"@type": "AboutPage", "mainEntity": [{"@id": SITE + "/#founder"}, {"@id": SITE + "/#cofounder"}]}
+    write("/about/", page("/about/", f"About CTI and its founders, {FOUNDERS}",
+                          f"{NAME} is made by {FOUNDERS}, cyclists in Switzerland, as an independent Mac app that keeps training data private.",
+                          body, [person, {"@type": "Person", "@id": SITE + "/#founder", "name": FOUNDER, "jobTitle": "Co-founder",
+                                          "worksFor": {"@id": SITE + "/#org"}, "homeLocation": {"@type": "Country", "name": "Switzerland"}},
+                                {"@type": "Person", "@id": SITE + "/#cofounder", "name": COFOUNDER, "jobTitle": "Co-founder",
                                           "worksFor": {"@id": SITE + "/#org"}, "homeLocation": {"@type": "Country", "name": "Switzerland"}}],
                           [("/about/", "About")], "/about/"))
 
@@ -564,9 +574,9 @@ def legal():
 <section><div class="prose">
 <p class="updated">Last updated {UPDATED}</p>
 <h2>Legal notice</h2>
-<p>{NAME} is a sole proprietorship of {FOUNDER}, Switzerland.</p>
+<p>{NAME} is a simple partnership (einfache Gesellschaft) of {FOUNDERS}, Switzerland.</p>
 <p>{addr}<br>Email: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-<p>Responsible for the content of this website: {FOUNDER}.</p>
+<p>Responsible for the content of this website: {FOUNDERS}.</p>
 
 <h2>Terms of use of this website</h2>
 <p>This website describes the {NAME} app. Using it is free and doesn't create a contract. The app itself is licensed under its own terms, which you accept when you install it.</p>
@@ -587,7 +597,7 @@ def legal():
 <h2>Applicable law</h2>
 <p>These terms and this website are governed by Swiss law, excluding its conflict-of-law rules. Where the law allows, the courts at the registered address of the proprietor have jurisdiction. Mandatory consumer protection rules of your country of residence still apply.</p>
 </div></section>"""
-    write("/legal/", page("/legal/", "Legal notice and terms", f"Legal notice for {NAME} ({FOUNDER}, Switzerland), terms of use of this website, trademark notice and medical disclaimer.",
+    write("/legal/", page("/legal/", "Legal notice and terms", f"Legal notice for {NAME} ({FOUNDERS}, Switzerland), terms of use of this website, trademark notice and medical disclaimer.",
                           body, None, [("/legal/", "Legal notice")]))
 
 
@@ -603,7 +613,7 @@ def extras():
     src = "; ".join(f"{s['name']} ({s['what'].rstrip('.').lower()})" for s in SHOWN)
     llms = f"""# {NAME} ({SHORT})
 
-> {NAME} is a macOS app for cyclists, made by {FOUNDER} in Switzerland. It brings rides, recovery and sleep data from several services into one dashboard on the user's own Mac and explains what they mean for today's training. Data is processed and stored locally; there is no account or cloud service. {STATUS}
+> {NAME} is a macOS app for cyclists, made by {FOUNDERS} in Switzerland. It brings rides, recovery and sleep data from several services into one dashboard on the user's own Mac and explains what they mean for today's training. Data is processed and stored locally; there is no account or cloud service. {STATUS}
 
 Key facts:
 - Platform: macOS (Apple silicon and Intel). Not available for Windows, iPhone or the web.
@@ -621,7 +631,7 @@ Key facts:
 - [Features]({SITE}/features/): every feature with screenshots (demo data)
 - [How it works]({SITE}/how-it-works/): local processing, what leaves the Mac, and how the numbers are calculated
 - [Data sources]({SITE}/sources/)
-- [About]({SITE}/about/): the founder, {FOUNDER}
+- [About]({SITE}/about/): the founders, {FOUNDERS}
 - [FAQ]({SITE}/faq/)
 - [Privacy policy]({SITE}/privacy/)
 - [Legal notice and terms]({SITE}/legal/)

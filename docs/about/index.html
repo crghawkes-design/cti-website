@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About CTI and founder Chris Hawkes · CTI</title>
-<meta name="description" content="Consolidated Training Insights is made by Chris Hawkes, a cyclist in Switzerland, as an independent Mac app that keeps training data private.">
+<title>About CTI and its founders, Chris Hawkes and Chris Easton · CTI</title>
+<meta name="description" content="Consolidated Training Insights is made by Chris Hawkes and Chris Easton, cyclists in Switzerland, as an independent Mac app that keeps training data private.">
 <link rel="canonical" href="https://consolidatedtraininginsights.com/about/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Chris Hawkes">
@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Consolidated Training Insights">
-<meta property="og:title" content="About CTI and founder Chris Hawkes · CTI">
-<meta property="og:description" content="Consolidated Training Insights is made by Chris Hawkes, a cyclist in Switzerland, as an independent Mac app that keeps training data private.">
+<meta property="og:title" content="About CTI and its founders, Chris Hawkes and Chris Easton · CTI">
+<meta property="og:description" content="Consolidated Training Insights is made by Chris Hawkes and Chris Easton, cyclists in Switzerland, as an independent Mac app that keeps training data private.">
 <meta property="og:url" content="https://consolidatedtraininginsights.com/about/">
 <meta property="og:image" content="https://consolidatedtraininginsights.com/assets/img/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -45,13 +45,22 @@
    "url": "https://consolidatedtraininginsights.com/",
    "logo": "https://consolidatedtraininginsights.com/assets/img/icon-512.png",
    "email": "hello@consolidatedtraininginsights.com",
-   "founder": {
-    "@type": "Person",
-    "@id": "https://consolidatedtraininginsights.com/#founder",
-    "name": "Chris Hawkes",
-    "jobTitle": "Founder",
-    "url": "https://consolidatedtraininginsights.com/about/"
-   },
+   "founder": [
+    {
+     "@type": "Person",
+     "@id": "https://consolidatedtraininginsights.com/#founder",
+     "name": "Chris Hawkes",
+     "jobTitle": "Co-founder",
+     "url": "https://consolidatedtraininginsights.com/about/"
+    },
+    {
+     "@type": "Person",
+     "@id": "https://consolidatedtraininginsights.com/#cofounder",
+     "name": "Chris Easton",
+     "jobTitle": "Co-founder",
+     "url": "https://consolidatedtraininginsights.com/about/"
+    }
+   ],
    "address": {
     "@type": "PostalAddress",
     "addressCountry": "CH"
@@ -61,13 +70,13 @@
    "@type": "WebPage",
    "@id": "https://consolidatedtraininginsights.com/about/",
    "url": "https://consolidatedtraininginsights.com/about/",
-   "name": "About CTI and founder Chris Hawkes · CTI",
-   "description": "Consolidated Training Insights is made by Chris Hawkes, a cyclist in Switzerland, as an independent Mac app that keeps training data private.",
+   "name": "About CTI and its founders, Chris Hawkes and Chris Easton · CTI",
+   "description": "Consolidated Training Insights is made by Chris Hawkes and Chris Easton, cyclists in Switzerland, as an independent Mac app that keeps training data private.",
    "isPartOf": {
     "@id": "https://consolidatedtraininginsights.com/#site"
    },
    "inLanguage": "en",
-   "dateModified": "2026-11-29"
+   "dateModified": "2026-12-04"
   },
   {
    "@type": "BreadcrumbList",
@@ -88,15 +97,33 @@
   },
   {
    "@type": "AboutPage",
-   "mainEntity": {
-    "@id": "https://consolidatedtraininginsights.com/#founder"
-   }
+   "mainEntity": [
+    {
+     "@id": "https://consolidatedtraininginsights.com/#founder"
+    },
+    {
+     "@id": "https://consolidatedtraininginsights.com/#cofounder"
+    }
+   ]
   },
   {
    "@type": "Person",
    "@id": "https://consolidatedtraininginsights.com/#founder",
    "name": "Chris Hawkes",
-   "jobTitle": "Founder",
+   "jobTitle": "Co-founder",
+   "worksFor": {
+    "@id": "https://consolidatedtraininginsights.com/#org"
+   },
+   "homeLocation": {
+    "@type": "Country",
+    "name": "Switzerland"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://consolidatedtraininginsights.com/#cofounder",
+   "name": "Chris Easton",
+   "jobTitle": "Co-founder",
    "worksFor": {
     "@id": "https://consolidatedtraininginsights.com/#org"
    },
@@ -128,7 +155,12 @@
   <p>So I built the app I wanted. Consolidated Training Insights brings my rides, recovery and sleep together in one place and turns them into a short, clear read: am I recovered, is my training working, what's holding my sleep back, and what should I ride today.</p>
   <p>Two things mattered to me from the start. First, it should compare me with myself, not with an average rider. Second, my data should stay mine. CTI runs on my own Mac, keeps everything in a folder I choose, and doesn't send anything to a server of mine, because there isn't one.</p>
   <p>CTI is now in private testing with other riders. If you'd like to try it, or just tell me what you'd want from it, I'd love to hear from you at <a href="mailto:hello@consolidatedtraininginsights.com">hello@consolidatedtraininginsights.com</a>.</p>
-  <p><strong>Chris Hawkes</strong><br>Founder, Consolidated Training Insights</p>
+  <p><strong>Chris Hawkes</strong><br>Co-founder, Consolidated Training Insights</p>
+  <div class="avatar" aria-hidden="true" style="margin:72px auto 40px">CE</div>
+  <p>Hi, I’m Chris Easton. I’m a Brit living in Switzerland and a probably overenthusiastic amateur cyclist. Three years ago, I decided to get fit for 50. I started working with a coach, got into structured training, and reached my goal. These days, I want to stay fit and enjoy my time on the bike. But, I still always have one more question. What if I go hard today? How will that affect the rest of my week?</p>
+  <p>Chris and I talked about those questions on a ride. I’d been playing around with AI, feeding it data from a few different apps and comparing its suggestions with what I’d learned from working with a coach. After a while, I was using it to look back at my rides and decide what to do the following week.</p>
+  <p>Those conversations became CTI, and Chris built the app. What I wanted then is still what I want now. When I get back from a ride and start wondering “What if?”, I want an answer that takes into account how I’ve been training and helps me decide what to ride next.</p>
+  <p><strong>Chris Easton</strong><br>Co-founder, Consolidated Training Insights</p>
 </div></section>
 
 <section class="alt cta center" id="contact">
