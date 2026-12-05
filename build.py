@@ -278,7 +278,7 @@ def home():
     <div class="trio">
       <div class="reveal"><div class="num">1</div><h3>One picture</h3><p>Rides, recovery, sleep, weight and your plan, from the services you already use, side by side. Each ride counted once.</p></div>
       <div class="reveal"><div class="num">2</div><h3>What it means today</h3><p>Plain-language readings against your own normal: are you recovered, is your training working, what's holding your sleep back.</p></div>
-      <div class="reveal"><div class="num">3</div><h3>Yours alone</h3><p>Everything runs on your Mac. No account, no cloud, no tracking. Your data stays in a folder you choose.</p></div>
+      <div class="reveal"><div class="num">3</div><h3>Yours alone</h3><p>CTI runs on your Mac. No account, no cloud, no tracking. Your data resides in a folder you choose.</p></div>
     </div>
     <p class="reveal" style="margin-top:40px"><a class="link" href="/why-cti/">Why CTI is different</a></p>
   </div>
@@ -300,7 +300,7 @@ def home():
     <div class="narrow reveal">
       <p class="eyebrow">Private by design</p>
       <h2>Your data resides on your Mac.</h2>
-      <p class="lead">CTI isn't a cloud service. It downloads your data straight from the services you connect, works everything out on your computer, and keeps it there.</p>
+      <p class="lead">CTI isn't a cloud service. It downloads your data straight from the services you connect, works out your numbers on your computer, and keeps your data there.</p>
     </div>
     <ul class="checks reveal">
       <li><b>No account, no cloud</b><span>There's nothing to sign up for and no CTI server holding your data. The optional Virtual coach is the one exception: when you use it, a summary of your data is sent to the AI provider you connect.</span></li>
@@ -427,7 +427,7 @@ def how():
     body = f"""
 <section class="page-head"><div class="narrow reveal">
   <p class="eyebrow">How it works</p><h1>On your Mac.<br><span class="muted">Not in a cloud.</span></h1>
-  <p class="lead">CTI is a Mac app, not a website you sign in to. It brings your data together and works everything out on your own computer.</p>
+  <p class="lead">CTI is a Mac app, not a website you sign in to. It brings your data together and works out your numbers on your own computer.</p>
 </div></section>
 
 <section><div class="wrap">
@@ -461,7 +461,7 @@ def how():
 </div></section>
 {CONTACT}"""
     write("/how-it-works/", page("/how-it-works/", "How it works and where your data goes",
-                                 "CTI works out everything on your Mac and keeps your data in a folder you choose. What leaves your Mac, and how the numbers are calculated.",
+                                 "CTI works out your numbers on your Mac and keeps your data in a folder you choose. What leaves your Mac, and how the numbers are calculated.",
                                  body, None, [("/how-it-works/", "How it works")], "/how-it-works/"))
 
 
