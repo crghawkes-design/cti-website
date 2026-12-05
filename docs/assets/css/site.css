@@ -173,3 +173,6 @@ footer .wrap { max-width: var(--wide); }
   .tile { padding: 26px 22px 0; } .tile .media { margin: auto -22px 0; padding: 14px; min-height: 0; }
   .tile:not(.wide) .media { height: auto; } .tile .media img { border-radius: 8px; }
 }
+/* "What leaves your Mac" (How it works): five cards, one row on wide screens; two columns with the last card full width in between */
+@media (min-width: 1100px) { .sources.leave { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 600px) and (max-width: 1099px) { .sources.leave { grid-template-columns: repeat(2, 1fr); } .sources.leave > :last-child { grid-column: 1 / -1; } }
