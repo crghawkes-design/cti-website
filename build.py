@@ -65,7 +65,7 @@ def app():
             "author": {"@id": SITE + "/#founder"}, "publisher": {"@id": SITE + "/#org"}, "screenshot": SITE + "/assets/img/window.jpg",
             "featureList": ["Readiness today from HRV, sleep and resting heart rate", "Training status and load focus", "Fitness, fatigue and form",
                             "Sleep score drivers with tips", "Health status against your normal ranges", "Daily training suggestion",
-                            "Calendar with planned workouts", "Bike maintenance tracking", "Data stays on your Mac"]}
+                            "Calendar with planned workouts", "Bike maintenance tracking", "Data resides on your Mac"]}
 
 
 def page(path, title, desc, body, schema=None, crumbs=None, nav_current=None):
@@ -163,7 +163,8 @@ FAQ = [
      "and explains what they mean for today: how recovered you are, how your training is going, what drives your sleep score, and a suggested session."),
     ("Where is my data stored?",
      "On your own Mac, in a folder you choose. CTI has no account, no cloud service and no servers that hold your data. Your sign-ins and keys are kept in "
-     "the macOS Keychain. When CTI refreshes, it downloads your data straight from each service to your Mac."),
+     "the macOS Keychain. When CTI refreshes, it downloads your data straight from each service to your Mac. "
+     "If you use the optional Virtual coach, a summary of your data is also sent to the AI provider you connect."),
     ("Which data sources does CTI work with?",
      "It imports your activities and health data from Garmin Connect, and can read your ride history from the free Elevate desktop app. "
      "Weather for your outdoor rides comes from Open-Meteo. You turn each source on or off in Settings; CTI counts each ride once, even when two sources have it."),
@@ -177,7 +178,14 @@ FAQ = [
     ("How much does CTI cost and when can I get it?",
      f"CTI is in private testing. There's no price yet. If you'd like to hear when it's available, or to take part in testing, email {EMAIL}."),
     ("Does CTI use my data to train AI models?",
-     "No. Your data stays on your Mac and isn't sent to us or used to train any model."),
+     "No. Your data resides on your Mac and isn't sent to us, so we can't use it to train anything. If you use the optional Virtual coach, "
+     "a summary of your data goes to the AI provider you connect, and that provider's terms decide whether it's kept or used for training. "
+     "If you connect through CTI's Connect button, CTI only uses providers that don't train on what you send."),
+    ("What does the Virtual coach send, and to whom?",
+     "Nothing unless you connect an AI provider and start a conversation. Then, with each conversation, CTI sends that provider a summary from your Mac: "
+     "your age, sex, height, weight, FTP and heart-rate figures; the last 7 nights' sleep, HRV and resting heart rate; your training load; "
+     "the last 14 days of sessions with your comments; your planned sessions, events and goals; and illness or injury notes from the last 90 days. "
+     "Before your first message, CTI shows you exactly what will be sent and asks you to agree. We don't receive it, and your conversations are saved only on your Mac."),
     ("Who makes CTI?",
      f"CTI is made by {FOUNDERS}, cyclists based in Switzerland, as an independent product. It isn't affiliated with any of the services it connects to."),
 ]
@@ -212,8 +220,9 @@ WHY = [
     ("Training and recovery, read together",
      "Most apps are strong on one side: training load, or sleep and recovery. CTI puts load, HRV, sleep and your own notes side by side, "
      "including days you were ill or injured, so you can see how they affect each other."),
-    ("Your data stays on your Mac",
-     "There's no CTI cloud and no account. Your data is downloaded into a folder you own, and your sign-ins are kept in the macOS Keychain. "
+    ("Your data resides on your Mac",
+     "There's no CTI cloud and no CTI account. Your data is downloaded into a folder you own, and your sign-ins are kept in the macOS Keychain. "
+     "If you choose to use the optional Virtual coach, a summary of your data is sent to the AI provider you connect. "
      "A good fit if you care about privacy, as many riders in Switzerland and the EU do."),
     ("No lock-in to one ecosystem",
      "Plan a workout once and send it to your bike computer or save it as a Garmin workout file. Keep a library of workouts ready to drop onto any day. "
@@ -254,7 +263,7 @@ def home():
   <div class="narrow reveal">
     <p class="eyebrow">For cyclists who train with data</p>
     <h1>All your training.<br><span>One clear picture.</span></h1>
-    <p class="lead">{NAME} brings your rides, recovery and sleep together on your Mac and tells you what they mean for today. Your data never leaves your computer.</p>
+    <p class="lead">{NAME} brings your rides, recovery and sleep together on your Mac and tells you what they mean for today. Your data resides on your computer.</p>
     <div class="actions"><a class="btn" href="#contact">Get in touch</a><a class="link" href="/how-it-works/">See how it works</a></div>
   </div>
   <div class="window reveal"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>{pic("window", "The CTI dashboard: readiness today, this week's riding against goals and the latest ride", eager=True)}</div>
@@ -290,11 +299,11 @@ def home():
   <div class="wrap">
     <div class="narrow reveal">
       <p class="eyebrow">Private by design</p>
-      <h2>Your data stays on your Mac.</h2>
+      <h2>Your data resides on your Mac.</h2>
       <p class="lead">CTI isn't a cloud service. It downloads your data straight from the services you connect, works everything out on your computer, and keeps it there.</p>
     </div>
     <ul class="checks reveal">
-      <li><b>No account, no cloud</b><span>There's nothing to sign up for and no server holding your data.</span></li>
+      <li><b>No account, no cloud</b><span>There's nothing to sign up for and no CTI server holding your data. The optional Virtual coach is the one exception: when you use it, a summary of your data is sent to the AI provider you connect.</span></li>
       <li><b>Keys in the Keychain</b><span>Your sign-ins are stored in the macOS Keychain, never in plain files.</span></li>
       <li><b>Your folder, your backups</b><span>All data lives in a folder you choose; back it up or move it whenever you like.</span></li>
       <li><b>No tracking</b><span>No analytics or ads, in the app or on this website.</span></li>
@@ -339,7 +348,7 @@ def home():
 </section>
 {CONTACT}"""
     write("/", page("/", "Consolidated Training Insights: cycling data on your Mac",
-                    "One private Mac app for your rides, recovery and sleep: readiness, training status, sleep drivers and a daily session. Your data stays on your Mac.",
+                    "One private Mac app for your rides, recovery and sleep: readiness, training status, sleep drivers and a daily session. Your data resides on your Mac.",
                     body, [app(), faq_schema(FAQ[:5])]))
 
 
@@ -411,6 +420,7 @@ def how():
         ("To the services you connect", "When CTI refreshes, it asks each service you've turned on for your own data, signed in with your own account. That's the only way your data comes in."),
         ("To Open-Meteo, for weather", "Only a rough location (a grid point about 25 km across) and dates, to look up the weather for your outdoor rides. Never your routes."),
         ("For place names and maps", "To name the countries you've ridden in, only rounded ride locations are looked up on OpenStreetMap. Map backgrounds on a ride are off until you turn them on."),
+        ("To your AI provider, if you use the Virtual coach", "A summary of your training and health data with each conversation, sent to the AI provider you connect, after CTI has shown you exactly what will be sent and you've agreed. If you don't connect one, nothing."),
         ("To us", "Nothing. We don't receive your data, usage or any statistics from the app."),
     ]
     rows = "".join(f'<div class="source reveal"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in leave)
@@ -431,7 +441,7 @@ def how():
 
 <section class="alt"><div class="wrap">
   <div class="narrow center reveal"><p class="eyebrow">What leaves your Mac</p><h2>Very little, and only what's needed.</h2></div>
-  <div class="sources">{rows}</div>
+  <div class="sources leave">{rows}</div>
 </div></section>
 
 <section><div class="prose reveal">
@@ -552,9 +562,10 @@ def privacy():
   <li><strong>Sign-ins and keys</strong> are stored in the macOS Keychain on your Mac.</li>
   <li><strong>Weather.</strong> To look up weather for outdoor rides, CTI sends Open-Meteo a rough location (a grid point about 25 km across) and dates. Never your routes or identity.</li>
   <li><strong>Place names and maps.</strong> Rounded ride locations are looked up on OpenStreetMap to name the countries you've ridden in. Map backgrounds on a ride only load if you turn them on.</li>
+  <li><strong>Virtual coach (optional).</strong> If you connect an AI provider and use the Virtual coach, CTI sends that provider, from your Mac and under your own account with it, a summary of your data with each conversation: your age, sex, height and weight; your FTP and heart-rate figures; the last 7 nights' sleep, HRV and resting heart rate; your training load; the last 14 days of sessions with your comments; your planned sessions, events and goals; and illness or injury notes from the last 90 days. Before your first message CTI shows you exactly what will be sent and asks you to agree, and asks again if that changes or you change provider. <strong>We don't receive it.</strong> The provider's own terms and privacy policy decide how long it's kept and whether it's used to train models, and the provider may process it outside Switzerland, for example in the United States. Your conversations are saved only in your data folder. If you never connect a provider, nothing is sent.</li>
   <li><strong>Problem log.</strong> If something goes wrong, the app writes a log on your Mac. It's only sent to us if you choose to send it.</li>
 </ul>
-<p>Health data is sensitive data under the FADP and the GDPR. Because it's processed only on your own device, under your control, we don't process it at all. If you send us a problem log or a screenshot, please don't include health details you don't want us to see.</p>
+<p>Health data is sensitive data under the FADP and the GDPR. Because it's processed only on your own device, under your control, we don't process it at all. If you use the Virtual coach, you choose to send a summary that includes health data to the AI provider you connect; we don't receive it. If you send us a problem log or a screenshot, please don't include health details you don't want us to see.</p>
 
 <h2>Your rights</h2>
 <p>You can ask us what personal data we hold about you (normally none beyond emails you've sent), and ask us to correct or delete it. Under the GDPR you can also object to processing, ask for it to be restricted or for a copy in a portable format. Write to <a href="mailto:{PRIVACY_EMAIL}">{PRIVACY_EMAIL}</a>. You can complain to the Swiss Federal Data Protection and Information Commissioner (FDPIC) or, in the EU, to your local data protection authority.</p>
@@ -613,13 +624,13 @@ def extras():
     src = "; ".join(f"{s['name']} ({s['what'].rstrip('.').lower()})" for s in SHOWN)
     llms = f"""# {NAME} ({SHORT})
 
-> {NAME} is a macOS app for cyclists, made by {FOUNDERS} in Switzerland. It brings rides, recovery and sleep data from several services into one dashboard on the user's own Mac and explains what they mean for today's training. Data is processed and stored locally; there is no account or cloud service. {STATUS}
+> {NAME} is a macOS app for cyclists, made by {FOUNDERS} in Switzerland. It brings rides, recovery and sleep data from several services into one dashboard on the user's own Mac and explains what they mean for today's training. Data is processed and stored locally; there is no CTI account or cloud service. An optional Virtual coach sends a summary of the user's data to an AI provider the user connects, only when they use it. {STATUS}
 
 Key facts:
 - Platform: macOS (Apple silicon and Intel). Not available for Windows, iPhone or the web.
 - Data sources: {src}. Each ride is counted once when two sources have it.
 - Main features: readiness today (HRV, sleep, resting heart rate against the user's own normal), a daily session suggestion, training status and load focus, fitness/fatigue/form, sleep score drivers with tips, health status against personal normal ranges, fitness age levers, calendar with planned workouts and drag and drop, events with a fitness projection, bike maintenance reminders, customisable page layout, automatic refresh on a weekly schedule.
-- Privacy: no account, no servers holding user data, sign-ins in the macOS Keychain, no analytics or tracking; only a rough location (about 25 km) is sent to Open-Meteo for weather.
+- Privacy: no account, no servers holding user data, sign-ins in the macOS Keychain, no analytics or tracking; only a rough location (about 25 km) is sent to Open-Meteo for weather; the optional Virtual coach sends a data summary to the user's own AI provider.
 - Not a medical device: general training and wellness insights only.
 - Availability and price: in private testing; no price yet. Contact: {EMAIL}.
 - Independence: not affiliated with or endorsed by any of the services it connects to.

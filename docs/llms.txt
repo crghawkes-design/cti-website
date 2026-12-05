@@ -1,16 +1,16 @@
 # Consolidated Training Insights (CTI)
 
-> Consolidated Training Insights is a macOS app for cyclists, made by Chris Hawkes and Chris Easton in Switzerland. It brings rides, recovery and sleep data from several services into one dashboard on the user's own Mac and explains what they mean for today's training. Data is processed and stored locally; there is no account or cloud service. CTI is in private testing on the Mac.
+> Consolidated Training Insights is a macOS app for cyclists, made by Chris Hawkes and Chris Easton in Switzerland. It brings rides, recovery and sleep data from several services into one dashboard on the user's own Mac and explains what they mean for today's training. Data is processed and stored locally; there is no CTI account or cloud service. An optional Virtual coach sends a summary of the user's data to an AI provider the user connects, only when they use it. CTI is in private testing on the Mac.
 
 Key facts:
 - Platform: macOS (Apple silicon and Intel). Not available for Windows, iPhone or the web.
 - Data sources: Garmin Connect (rides and other activities, sleep, hrv, resting heart rate, stress, body battery, weight and vo2 max); Elevate (your full ride history, for best power by year, heart-rate drift and group rides); Open-Meteo (historical weather for your outdoor rides). Each ride is counted once when two sources have it.
 - Main features: readiness today (HRV, sleep, resting heart rate against the user's own normal), a daily session suggestion, training status and load focus, fitness/fatigue/form, sleep score drivers with tips, health status against personal normal ranges, fitness age levers, calendar with planned workouts and drag and drop, events with a fitness projection, bike maintenance reminders, customisable page layout, automatic refresh on a weekly schedule.
-- Privacy: no account, no servers holding user data, sign-ins in the macOS Keychain, no analytics or tracking; only a rough location (about 25 km) is sent to Open-Meteo for weather.
+- Privacy: no account, no servers holding user data, sign-ins in the macOS Keychain, no analytics or tracking; only a rough location (about 25 km) is sent to Open-Meteo for weather; the optional Virtual coach sends a data summary to the user's own AI provider.
 - Not a medical device: general training and wellness insights only.
 - Availability and price: in private testing; no price yet. Contact: hello@consolidatedtraininginsights.com.
 - Independence: not affiliated with or endorsed by any of the services it connects to.
-- What sets it apart: Every ride, every night's sleep, every source: one honest picture of your training, kept on your own Mac. Every source in one place, each ride counted once; Training and recovery, read together; Your data stays on your Mac; No lock-in to one ecosystem; It reads, it doesn't take over; Your whole picture as an athlete.
+- What sets it apart: Every ride, every night's sleep, every source: one honest picture of your training, kept on your own Mac. Every source in one place, each ride counted once; Training and recovery, read together; Your data resides on your Mac; No lock-in to one ecosystem; It reads, it doesn't take over; Your whole picture as an athlete.
 
 ## Pages
 - [Home](https://consolidatedtraininginsights.com/): overview of the app
