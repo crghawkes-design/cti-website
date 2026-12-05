@@ -595,7 +595,7 @@ def legal():
 <p>© {YEAR} {NAME}. The content of this website, including text, design and images, is protected by copyright. Please don't copy it without permission.</p>
 
 <h2>Applicable law</h2>
-<p>These terms and this website are governed by Swiss law, excluding its conflict-of-law rules. Where the law allows, the courts at the registered address of the proprietor have jurisdiction. Mandatory consumer protection rules of your country of residence still apply.</p>
+<p>These terms and this website are governed by Swiss law, excluding its conflict-of-law rules. Where the law allows, the courts at the registered address of the partnership have jurisdiction. Mandatory consumer protection rules of your country of residence still apply.</p>
 </div></section>"""
     write("/legal/", page("/legal/", "Legal notice and terms", f"Legal notice for {NAME} ({FOUNDERS}, Switzerland), terms of use of this website, trademark notice and medical disclaimer.",
                           body, None, [("/legal/", "Legal notice")]))
