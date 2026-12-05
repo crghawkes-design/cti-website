@@ -420,7 +420,7 @@ def how():
         ("To the services you connect", "When CTI refreshes, it asks each service you've turned on for your own data, signed in with your own account. That's the only way your data comes in."),
         ("To Open-Meteo, for weather", "Only a rough location (a grid point about 25 km across) and dates, to look up the weather for your outdoor rides. Never your routes."),
         ("For place names and maps", "To name the countries you've ridden in, only rounded ride locations are looked up on OpenStreetMap. Map backgrounds on a ride are off until you turn them on."),
-        ("To your AI provider, if you use the Virtual coach", "A summary of your training and health data with each conversation, sent to the AI provider you connect, after CTI has shown you exactly what will be sent and you've agreed. If you don't connect one, nothing."),
+        ("To your AI provider", "Only if you use the Virtual coach: a summary of your training and health data with each conversation, sent to the AI provider you connect, after CTI has shown you exactly what will be sent and you've agreed. If you don't connect one, nothing."),
         ("To us", "Nothing. We don't receive your data, usage or any statistics from the app."),
     ]
     rows = "".join(f'<div class="source reveal"><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in leave)
