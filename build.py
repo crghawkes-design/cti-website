@@ -27,11 +27,8 @@ STATUS = "CTI is in private testing on the Mac."
 # The data sources named on the site. "show": only after checking that company's developer and brand terms.
 SOURCES = [
     {"id": "garmin", "name": "Garmin Connect", "show": True,
-     "what": "Rides and other activities, sleep, HRV, resting heart rate, stress, Body Battery, weight and VO2 max.",
+     "what": "Rides and other activities, sleep, HRV, resting heart rate, stress, Body Battery, weight and VO2 max; your ride history also feeds long-term charts such as best power by year and heart-rate drift.",
      "how": "Imports your activities and health data from Garmin Connect, signed in with your own Garmin account."},
-    {"id": "elevate", "name": "Elevate", "show": True,
-     "what": "Your full ride history, for best power by year, heart-rate drift and group rides.",
-     "how": "Reads a copy of the free, open-source Elevate desktop app's data on your Mac. It never changes Elevate's data."},
     {"id": "oura", "name": "Oura", "show": False, "what": "Sleep, HRV and resting heart rate.", "how": "With your own Oura account."},
     {"id": "polar", "name": "Polar", "show": False, "what": "Sleep, Nightly Recharge, activity and exercises.", "how": "With your own Polar account."},
     {"id": "wahoo", "name": "Wahoo", "show": False, "what": "Rides recorded on Wahoo devices.", "how": "With your own Wahoo account."},
@@ -166,11 +163,11 @@ FAQ = [
      "the macOS Keychain. When CTI refreshes, it downloads your data straight from each service to your Mac. "
      "If you use the optional Virtual coach, a summary of your data is also sent to the AI provider you connect."),
     ("Which data sources does CTI work with?",
-     "It imports your activities and health data from Garmin Connect, and can read your ride history from the free Elevate desktop app. "
+     "It imports your activities and health data from Garmin Connect. "
      "Weather for your outdoor rides comes from Open-Meteo. You turn each source on or off in Settings; CTI counts each ride once, even when two sources have it."),
     ("Do I need a Garmin device?",
-     "CTI works best with a Garmin watch or bike computer, because Garmin Connect provides both your rides and your recovery data (sleep, HRV, resting heart rate). "
-     "Without it, CTI can still show your ride history from Elevate."),
+     "For now, CTI is built around Garmin Connect, which provides both your rides and your recovery data (sleep, HRV, resting heart rate). "
+     "More sources are on the way."),
     ("Is CTI a medical device?",
      "No. CTI gives training and wellness insights from your own data. It doesn't diagnose, treat or prevent any condition. If you feel unwell, rest and talk to a doctor."),
     ("Which Mac do I need?",
@@ -480,7 +477,7 @@ def sources():
   <p class="lead">Two sources often have the same ride. CTI matches them by day and start time, or by duration and distance, so your totals and goals are right, and the source that recorded the ride comes first.</p>
 </div></section>
 {CONTACT}"""
-    write("/sources/", page("/sources/", "Data sources: Garmin Connect, Elevate and weather", "CTI imports your activities and health data from Garmin Connect, reads ride history from Elevate and adds weather, counting each ride once.", body, None, [("/sources/", "Data sources")], "/sources/"))
+    write("/sources/", page("/sources/", "Data sources: Garmin Connect and weather", "CTI imports your activities and health data from Garmin Connect and adds weather for your outdoor rides.", body, None, [("/sources/", "Data sources")], "/sources/"))
 
 
 def why():
