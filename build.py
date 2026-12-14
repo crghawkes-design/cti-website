@@ -39,8 +39,11 @@ SOURCES = [
      "how": "Only a rough location (a grid point about 25 km across) and dates are sent; your routes never leave your Mac."},
 ]
 SHOWN = [s for s in SOURCES if s["show"]]
-TRADEMARKS = ["Garmin", "Garmin Connect"] + [s["name"] for s in SHOWN if s["id"] not in ("weather", "garmin")] + ["Apple", "Mac", "macOS"]
-TM_OWNERS = "Garmin and Garmin Connect are trademarks of Garmin Ltd. or its subsidiaries; Apple, Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions."
+# Named on the site without being a listed source (the privacy policy describes how the app handles their data).
+NAMED_ELSEWHERE = ["Wahoo"]
+TRADEMARKS = (["Garmin", "Garmin Connect"] + [s["name"] for s in SHOWN if s["id"] not in ("weather", "garmin")]
+              + [n for n in NAMED_ELSEWHERE if n not in [s["name"] for s in SHOWN]] + ["Apple", "Mac", "macOS"])
+TM_OWNERS = "Garmin and Garmin Connect are trademarks of Garmin Ltd. or its subsidiaries; Wahoo is a trademark of Wahoo Fitness L.L.C.; Apple, Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions."
 
 NAV = [("/why-cti/", "Why CTI"), ("/features/", "Features"), ("/how-it-works/", "How it works"), ("/sources/", "Data sources"), ("/about/", "About"), ("/faq/", "FAQ")]
 e = html.escape
