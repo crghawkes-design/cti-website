@@ -64,7 +64,7 @@ def app():
                            "and explains what they mean for today's training. Data is processed on the user's own Mac.",
             "author": {"@id": SITE + "/#founder"}, "publisher": {"@id": SITE + "/#org"}, "screenshot": SITE + "/assets/img/window.jpg",
             "featureList": ["Readiness today from HRV, sleep and resting heart rate", "Training status and load focus", "Fitness, fatigue and form",
-                            "Sleep score drivers with tips", "Health status against your normal ranges", "Daily training suggestion",
+                            "Sleep score drivers with tips", "Health status against your normal ranges", "Daily guidance with a suggested session", "Optional Virtual coach with your own AI provider",
                             "Calendar with planned workouts", "Bike maintenance tracking", "Data resides on your Mac"]}
 
 
@@ -358,9 +358,10 @@ def features():
          ["Readiness from last night's HRV, sleep and resting heart rate, each against your own normal",
           "This week's distance, climbing and time against your goals, with rings for the month and the year",
           "Your latest ride compared with your usual for that kind of ride"]),
-        ("coach", "Today's suggestion", "A session that fits how you are today.",
+        ("coach", "Daily guidance", "A session that fits how you are today.",
          ["One suggested session, with the reasons: recovery, training status, load focus, your last hard day and your plan",
           "Your week in brief, and one thing to change",
+          "A plan that builds to your event day, and an FTP estimate from your rides",
           "Power targets from your FTP; general guidance, not a prescription"]),
         ("tstatus", "Training status and load focus", "Is your training working?",
          ["Productive, maintaining, recovery, strained and more, worked out from your training load, HRV status and VO2 max trend",
@@ -402,6 +403,16 @@ def features():
   <p class="lead">CTI turns the numbers from your watch, bike computer and apps into a few clear readings, against your own normal, not an average rider's.</p>
 </div></section>
 <section><div class="wrap">{blocks}</div></section>
+<section><div class="narrow reveal">
+  <p class="eyebrow">Virtual coach (optional)</p><h2>Ask a coach that knows your training.</h2>
+  <p>Ask what to do today, have your last ride reviewed, or get a plan for the coming weeks and add it to your calendar. The coach's instructions come from CTI; the answers come from an AI model on your own account with an AI provider, which you pay for directly.</p>
+  <ul>
+    <li>Before your first message, CTI shows you exactly what it will send and asks you to agree.</li>
+    <li>Each conversation sends a summary of your data, never your activity files, GPS tracks or full history. The <a href="/privacy/">privacy policy</a> lists what's in it.</li>
+    <li>Your conversations are saved only on your Mac.</li>
+    <li>General training guidance, not medical advice.</li>
+  </ul>
+</div></section>
 <section class="alt center"><div class="narrow reveal">
   <h2>And the details that make it yours.</h2>
   <div class="trio" style="margin-top:40px">
@@ -411,7 +422,7 @@ def features():
   </div>
 </div></section>
 {CONTACT}"""
-    write("/features/", page("/features/", "Features: readiness, sleep and training insights", "Readiness, a daily session, training status, fitness and form, sleep drivers, health status, fitness age, calendar and bike maintenance.",
+    write("/features/", page("/features/", "Features: readiness, sleep and training insights", "Readiness, daily guidance, an optional Virtual coach, training status, fitness and form, sleep drivers, health status, fitness age, calendar and bike maintenance.",
                              body, [app()], [("/features/", "Features")], "/features/"))
 
 
@@ -630,7 +641,7 @@ def extras():
 Key facts:
 - Platform: macOS (Apple silicon and Intel). Not available for Windows, iPhone or the web.
 - Data sources: {src}. Each ride is counted once when two sources have it.
-- Main features: readiness today (HRV, sleep, resting heart rate against the user's own normal), a daily session suggestion, training status and load focus, fitness/fatigue/form, sleep score drivers with tips, health status against personal normal ranges, fitness age levers, calendar with planned workouts and drag and drop, events with a fitness projection, bike maintenance reminders, customisable page layout, automatic refresh on a weekly schedule.
+- Main features: readiness today (HRV, sleep, resting heart rate against the user's own normal), daily guidance with a suggested session, an optional Virtual coach (chat with an AI model on the user's own account), training status and load focus, fitness/fatigue/form, sleep score drivers with tips, health status against personal normal ranges, fitness age levers, calendar with planned workouts and drag and drop, events with a fitness projection, bike maintenance reminders, customisable page layout, automatic refresh on a weekly schedule.
 - Privacy: no account, no servers holding user data, sign-ins in the macOS Keychain, no analytics or tracking; only a rough location (about 25 km) is sent to Open-Meteo for weather; the optional Virtual coach sends a data summary to the user's own AI provider.
 - Not a medical device: general training and wellness insights only.
 - Availability and price: in private testing; no price yet. Contact: {EMAIL}.
