@@ -60,9 +60,10 @@ def app():
             "description": "A Mac app for cyclists that brings rides, recovery and sleep data from several sources into one private dashboard "
                            "and explains what they mean for today's training. Data is processed on the user's own Mac.",
             "author": {"@id": SITE + "/#founder"}, "publisher": {"@id": SITE + "/#org"}, "screenshot": SITE + "/assets/img/window.jpg",
-            "featureList": ["Readiness today from HRV, sleep and resting heart rate", "Training status and load focus", "Fitness, fatigue and form",
-                            "Sleep score drivers with tips", "Health status against your normal ranges", "Daily training suggestion",
-                            "Calendar with planned workouts", "Bike maintenance tracking", "Data resides on your Mac"]}
+            "featureList": ["Daily guidance: today's session and what decided it", "A plan that builds to your event", "Optional Virtual coach with your own AI provider",
+                            "Every ride against your usual", "Analyze and map each ride", "Training status, load focus, fitness, fatigue and form",
+                            "Recovery and sleep against your usual range", "Sleep score drivers with tips", "Fitness age", "Training checks",
+                            "Goals and gear maintenance", "Calendar and a workout library", "Data resides on your Mac"]}
 
 
 def page(path, title, desc, body, schema=None, crumbs=None, nav_current=None):
@@ -237,23 +238,22 @@ WHY = [
 
 def home():
     tiles = [
-        ("wide", "today", "Readiness today", "One look in the morning: how recovered you are from last night's HRV, sleep and resting heart rate, "
-         "how this week compares with your goals, and how your latest ride stacked up against your usual.",
-         "Readiness today, this week's riding with goal rings, and the latest ride compared with your usual"),
-        ("", "coach_card", "A suggestion for today", "A session that fits your recovery, your training status and your last hard day, with the reasons behind it.",
-         "Today's suggested session: an endurance ride with power and cadence targets"),
-        ("", "hs_readings", "Health status against your normal", "Each overnight reading against the range it usually sits in for you, not against an average person.",
-         "Overnight heart rate, HRV, breathing rate and blood oxygen against personal normal ranges"),
-        ("wide", "sleepfactors", "What drives your sleep score", "See which part of the night holds your score back, and what tends to help, based on your own nights.",
+        ("wide", "guidance_card", "Daily guidance", "Today's session, drawn as a graph, with every reading CTI looked at and the one that decided it.",
+         "Daily guidance: an interval session drawn as power blocks against FTP"),
+        ("", "library", "A workout library", "79 workouts come with CTI, 30 of them from published studies. Plan them as they are, or copy one and make it yours.",
+         "A workout from published studies in the workout library, with its steps and an Add to calendar button"),
+        ("", "sleepfactors", "What drives your sleep score", "See which part of the night holds your score back, and what tends to help, based on your own nights.",
          "Bars showing how often each part of the sleep score was rated poor or fair"),
-        ("wide", "tstatus", "Training status", "Whether your training is productive, maintaining or straining you, and whether your mix of easy and hard riding is balanced.",
-         "Training status with VO2 max, HRV status, acute load and load focus"),
-        ("", "gear_card", "Your bikes, looked after", "Distance per bike, and reminders for chain wax, a new chain or a service when they're due, if you want them.",
-         "A bike card with distance, rides and a service reminder"),
-        ("", "fitage_levers", "What moves your fitness age", "Body fat, vigorous minutes and resting heart rate, with what your own data says would move them.",
-         "Fitness age levers: body fat, vigorous minutes, vigorous days and resting heart rate, each against its target"),
-        ("wide", "calendar", "Everything, day by day", "Every activity and every day's health figures in one calendar. Plan workouts, add notes and events, and drag them to another day.",
-         "A month calendar with rides, runs and strength sessions, and daily HRV, resting heart rate and sleep"),
+        ("wide", "recovery", "Last night, against your usual", "Your overnight readings against the range they usually sit in for you, not against an average person.",
+         "Recovery and sleep: last night's HRV, sleep and resting heart rate, with a year of nights against the usual range"),
+        ("wide", "load_card", "Training status", "Whether your training is productive, maintaining or straining you, where your fitness is heading, and whether your mix of easy and hard riding is balanced.",
+         "Training status, with fitness, fatigue and load by week, and the load focus of the last four weeks"),
+        ("", "coach", "A Virtual coach, if you want one", "Ask how your week went or for a plan, see what the plan does to your fitness, and add it to your calendar in one click.",
+         "The Virtual coach: a question about the week, the answer, a proposed plan and what it does to fitness and form"),
+        ("", "ride", "Every ride against your usual", "Each figure beside your usual for that kind of ride, the plan you rode to, and the next morning's readings.",
+         "A ride's window: best efforts, planned against completed against your usual, and the next morning's readings"),
+        ("wide", "calendar_card", "Everything, day by day", "Every activity and every day's health figures in one calendar. Plan workouts, add notes and events, and drag them to another day.",
+         "A month calendar with rides and gym sessions, the year's fitness above it, and daily HRV, resting heart rate and sleep"),
     ]
     bento = "".join(f'<article class="tile {cls} reveal"><h3>{e(t)}</h3><p>{e(p)}</p><div class="media">{pic(im, alt)}</div></article>'
                     for cls, im, t, p, alt in tiles)
@@ -266,7 +266,7 @@ def home():
     <p class="lead">{NAME} brings your rides, recovery and sleep together on your Mac and tells you what they mean for today. Your data resides on your computer.</p>
     <div class="actions"><a class="btn" href="#contact">Get in touch</a><a class="link" href="/how-it-works/">See how it works</a></div>
   </div>
-  <div class="window reveal"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>{pic("window", "The CTI dashboard: readiness today, this week's riding against goals and the latest ride", eager=True)}</div>
+  <div class="window reveal"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>{pic("window", "The CTI overview: today's session, and where your fitness is going up to your next event", eager=True)}</div>
 </section>
 
 <section class="alt center">
@@ -277,7 +277,7 @@ def home():
     </div>
     <div class="trio">
       <div class="reveal"><div class="num">1</div><h3>One picture</h3><p>Rides, recovery, sleep, weight and your plan, from the services you already use, side by side. Each ride counted once.</p></div>
-      <div class="reveal"><div class="num">2</div><h3>What it means today</h3><p>Plain-language readings against your own normal: are you recovered, is your training working, what's holding your sleep back.</p></div>
+      <div class="reveal"><div class="num">2</div><h3>What it means today</h3><p>Each page starts with its answer, against your own normal: what to ride today, is your training working, what's holding your sleep back.</p></div>
       <div class="reveal"><div class="num">3</div><h3>Yours alone</h3><p>CTI runs on your Mac. No account, no cloud, no tracking. Your data resides in a folder you choose.</p></div>
     </div>
     <p class="reveal" style="margin-top:40px"><a class="link" href="/why-cti/">Why CTI is different</a></p>
@@ -319,7 +319,7 @@ def home():
       <li class="reveal"><h3>Install on your Mac</h3><p>One app, with everything it needs included. Choose the folder your data lives in.</p></li>
       <li class="reveal"><h3>Connect your sources</h3><p>Turn on the services you use and sign in with your own accounts. CTI never sees your passwords.</p></li>
       <li class="reveal"><h3>Refresh, or let it</h3><p>Click Refresh data, or set a time for each day of the week and it refreshes by itself.</p></li>
-      <li class="reveal"><h3>Read your day</h3><p>Open CTI in the morning: readiness, today's suggestion, and your week against your goals.</p></li>
+      <li class="reveal"><h3>Read your day</h3><p>Open CTI in the morning: today's session and the reason for it, last night against your usual, and your year against your goals.</p></li>
     </ol>
   </div>
 </section>
@@ -348,48 +348,76 @@ def home():
 </section>
 {CONTACT}"""
     write("/", page("/", "Consolidated Training Insights: cycling data on your Mac",
-                    "One private Mac app for your rides, recovery and sleep: readiness, training status, sleep drivers and a daily session. Your data resides on your Mac.",
+                    "One private Mac app for your rides, recovery and sleep: daily guidance, training status, sleep drivers and a plan to your event. Your data resides on your Mac.",
                     body, [app(), faq_schema(FAQ[:5])]))
 
 
 def features():
     rows = [
-        ("today", "Readiness today", "Know where you stand before you clip in.",
-         ["Readiness from last night's HRV, sleep and resting heart rate, each against your own normal",
-          "This week's distance, climbing and time against your goals, with rings for the month and the year",
-          "Your latest ride compared with your usual for that kind of ride"]),
-        ("coach", "Today's suggestion", "A session that fits how you are today.",
-         ["One suggested session, with the reasons: recovery, training status, load focus, your last hard day and your plan",
-          "Your week in brief, and one thing to change",
-          "Power targets from your FTP; general guidance, not a prescription"]),
-        ("tstatus", "Training status and load focus", "Is your training working?",
-         ["Productive, maintaining, recovery, strained and more, worked out from your training load, HRV status and VO2 max trend",
-          "Your intensity mix over four weeks against the share most training plans aim for",
-          "Your status day by day across all your data"]),
-        ("fitness", "Fitness, fatigue and form", "The long and the short of your training load.",
-         ["Fitness (your six-week load), fatigue (your last week) and form (the difference) over time",
-          "Weekly hours, intensity and a year heatmap"]),
+        ("guidance", "Daily guidance", "A session that fits how you are today.",
+         ["Today's session drawn as a graph, with power targets from your FTP",
+          "A table of every reading CTI looked at, and the one that decided",
+          "Your usual ride of that kind beside it; general guidance, not a prescription"]),
+        ("plan", "Plan to an event", "Arrive at your event in shape.",
+         ["Choose one of your events and the fitness you want on the day",
+          "CTI works out each week's load to it, with a lighter week every fourth week and an easy last week or two",
+          "The plan follows the event's date if it moves"]),
+        ("coach", "Virtual coach (optional)", "Ask a coach that knows your training.",
+         ["Ask what to do today, have a ride reviewed, or get a plan for the coming weeks",
+          "See what a proposed plan does to your fitness and form, then add it to your calendar in one click, with Undo",
+          "Answers come from an AI model on your own account, which you pay for directly. Before your first message, CTI shows you exactly what it will send and asks you to agree. Conversations are saved only on your Mac. Not medical advice"]),
+        ("ride", "Every ride against your usual", "See what was different about today's ride.",
+         ["Each figure beside your usual, once CTI has 5 similar activities from the 90 days before",
+          "Planned against completed, best efforts, how it felt and how hard it was",
+          "The next morning's HRV, resting heart rate and sleep against your usual range"]),
+        ("analyze", "Analyze", "The whole ride on one screen.",
+         ["Power, heart rate, elevation, speed, cadence and W′ balance, with the time in each zone",
+          "Drag over a stretch, or click a lap or a best effort: every graph and figure follows it",
+          "Laps as your device recorded them"]),
+        ("map", "Map and climbs", "Where you rode, and where it got hard.",
+         ["The route coloured by power, heart rate or speed",
+          "Each climb marked on the map and in the elevation profile",
+          "The map is optional: without it, CTI draws the route only"]),
+        ("load", "Training status and load focus", "Is your training working?",
+         ["Productive, maintaining, recovery, strained and more, from your training load, HRV and VO2 max trend",
+          "Fitness, fatigue and form, and where your fitness goes at your usual week, or if you stop",
+          "Your mix of easy, hard and very hard riding over four weeks against the usual target"]),
+        ("recovery", "Recovery and sleep", "Spot the unusual night.",
+         ["Last night's HRV, sleep and resting heart rate against the range each usually sits in for you",
+          "Overnight heart rate, HRV, breathing rate and blood oxygen, with what affects each",
+          "A year of nights behind it, on the same dates"]),
         ("sleepfactors", "What drives your sleep score", "Find the part of the night that holds you back.",
          ["How often each part of the night was rated poor or fair, over your own nights",
           "Click a part for what it is, what goes with your worse nights in your own data, and tips with their sources",
-          "Optional night tags (late meal, caffeine, a warm bedroom…) to see what matters for you"]),
-        ("hstatus", "Health status against your normal", "Spot the unusual night.",
-         ["Overnight heart rate, HRV, breathing rate and blood oxygen against the range each usually sits in for you",
-          "Two or more readings outside your range on the same night is worth noticing, particularly before a hard session"]),
-        ("fitage", "Fitness age", "What would actually move it, from your own data.",
-         ["Body fat, vigorous minutes, vigorous days and resting heart rate",
-          "Each lever with your trend, what your history says works, and tips with their sources"]),
+          "Optional evening tags (alcohol, a late meal, caffeine…) to see what matters for you"]),
+        ("hrvstatus", "HRV status and energy", "Where your HRV sits against your range.",
+         ["Your 7-day HRV average against your usual range, over months or years",
+          "Stress, Body Battery, intensity minutes and steps on the same dates",
+          "What stressful and hard days go with, in your own data"]),
+        ("fitage", "Fitness age", "What would actually move it.",
+         ["Your fitness age from your cycling VO2 max, using published figures",
+          "Body fat, vigorous minutes, vigorous days and resting heart rate, each against its target",
+          "What your own history says moves each one"]),
+        ("checks", "Training checks", "The one thing most worth changing.",
+         ["Load, recovery, intensity, strength and weight, each against its target, with where the target comes from",
+          "The check most worth changing comes first, with its graph to this week",
+          "General guidelines for endurance riders, not a prescription"]),
+        ("goals", "Goals", "On course for your year?",
+         ["Distance and climbing goals by month and for the year",
+          "Whether you're ahead of your plan or behind, and how much a week it takes",
+          "Weight and body fat goals beside them, if you set them"]),
+        ("gear", "Gear and maintenance", "Your bikes, looked after.",
+         ["One list of what needs doing on your bikes, the most pressing first",
+          "Chain wax, a new chain, a service, tyres, sealant or anything else, by distance, ride hours or months",
+          "Done today saves at once, with an Undo"]),
         ("calendar", "Calendar and planning", "Your training, day by day.",
          ["Every activity and every day's health figures, all years",
           "Plan workouts, add notes, events and sick days; drag and drop to move them",
+          "The year on top, with a button for each month; a list by day in a narrow window"]),
+        ("library", "Workout library", "Workouts ready to plan.",
+         ["79 workouts come with CTI, 30 of them from published studies, with their sources",
+          "Plan one as it is, or copy it to your library and change the copy",
           "Download a planned workout as a file for your device"]),
-        ("events", "Events", "See your fitness on race day.",
-         ["Your events with how many weeks are left",
-          "How your fitness would fall by the day if you stopped training, so you can plan the build"]),
-        ("gear", "Gear and maintenance", "Your bikes, looked after.",
-         ["Distance, rides and climbing per bike",
-          "Optional reminders for chain wax, a new chain, a service, tyres, sealant or anything else, by distance, ride hours or months",
-          "A Maintenance attention list on the overview when something is due"]),
     ]
     blocks = "".join(f"""
 <div class="row{' flip' if i % 2 else ''} reveal">
@@ -406,12 +434,12 @@ def features():
   <h2>And the details that make it yours.</h2>
   <div class="trio" style="margin-top:40px">
     <div><h3>Your layout</h3><p>Hide the modules you don't use and put the rest in your own order, page by page.</p></div>
-    <div><h3>Automatic refresh</h3><p>Pick the days and a time for each, on the 24-hour clock. CTI refreshes by itself.</p></div>
+    <div><h3>Automatic refresh</h3><p>Pick the days and a time for each. CTI refreshes by itself, and says when a source didn't update.</p></div>
     <div><h3>Light and dark</h3><p>Follows your Mac, or choose. Every chart works full screen.</p></div>
   </div>
 </div></section>
 {CONTACT}"""
-    write("/features/", page("/features/", "Features: readiness, sleep and training insights", "Readiness, a daily session, training status, fitness and form, sleep drivers, health status, fitness age, calendar and bike maintenance.",
+    write("/features/", page("/features/", "Features: readiness, sleep and training insights", "Daily guidance, a plan to your event, an optional Virtual coach, ride analysis, training status, sleep drivers, fitness age, goals, gear, calendar and a workout library.",
                              body, [app()], [("/features/", "Features")], "/features/"))
 
 
@@ -630,7 +658,7 @@ def extras():
 Key facts:
 - Platform: macOS (Apple silicon and Intel). Not available for Windows, iPhone or the web.
 - Data sources: {src}. Each ride is counted once when two sources have it.
-- Main features: readiness today (HRV, sleep, resting heart rate against the user's own normal), a daily session suggestion, training status and load focus, fitness/fatigue/form, sleep score drivers with tips, health status against personal normal ranges, fitness age levers, calendar with planned workouts and drag and drop, events with a fitness projection, bike maintenance reminders, customisable page layout, automatic refresh on a weekly schedule.
+- Main features: daily guidance (today's session as a graph, with the reading that decided it), a plan that builds to one of the user's events, an optional Virtual coach (chat with an AI model on the user's own account; its plans can be added to the calendar), every ride against the user's usual, ride analysis with a map and climbs, training status and load focus, fitness/fatigue/form with a projection, recovery and sleep against personal normal ranges, sleep score drivers with tips, HRV status, fitness age, training checks, goals, bike maintenance, a calendar with planned workouts and drag and drop, a workout library of 79 workouts (30 from published studies), customisable page layout, automatic refresh on a weekly schedule.
 - Privacy: no account, no servers holding user data, sign-ins in the macOS Keychain, no analytics or tracking; only a rough location (about 25 km) is sent to Open-Meteo for weather; the optional Virtual coach sends a data summary to the user's own AI provider.
 - Not a medical device: general training and wellness insights only.
 - Availability and price: in private testing; no price yet. Contact: {EMAIL}.
