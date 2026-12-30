@@ -4,7 +4,7 @@
 
 Key facts:
 - Platform: macOS (Apple silicon and Intel). Not available for Windows, iPhone or the web.
-- Data sources: Garmin Connect (rides and other activities, sleep, hrv, resting heart rate, stress, body battery, weight and vo2 max); Elevate (your full ride history, for best power by year, heart-rate drift and group rides); Open-Meteo (historical weather for your outdoor rides). Each ride is counted once when two sources have it.
+- Data sources: Garmin Connect (rides and other activities, sleep, hrv, resting heart rate, stress, body battery, weight and vo2 max; your ride history also feeds long-term charts such as best power by year and heart-rate drift); Open-Meteo (historical weather for your outdoor rides). Each ride is counted once when two sources have it.
 - Main features: readiness today (HRV, sleep, resting heart rate against the user's own normal), a daily session suggestion, training status and load focus, fitness/fatigue/form, sleep score drivers with tips, health status against personal normal ranges, fitness age levers, calendar with planned workouts and drag and drop, events with a fitness projection, bike maintenance reminders, customisable page layout, automatic refresh on a weekly schedule.
 - Privacy: no account, no servers holding user data, sign-ins in the macOS Keychain, no analytics or tracking; only a rough location (about 25 km) is sent to Open-Meteo for weather; the optional Virtual coach sends a data summary to the user's own AI provider.
 - Not a medical device: general training and wellness insights only.

@@ -20,7 +20,6 @@ This file is the master copy of the website's brand and legal rules. The app rep
   - Strava and TrainingPeaks are never named.
   - Oura, Polar and Wahoo are not named until their brand terms have been checked. Their `show` flag in `SOURCES` stays `False` until Chris says otherwise.
   - Garmin appears as plain text only: no Garmin logos and no "Works with Garmin" badge (that needs Garmin's approval).
-  - Elevate may be referenced.
   - Every trademark named on the site is credited (`TRADEMARKS` and `TM_OWNERS` in `build.py`).
   - Don't use other companies' trademarked metric names (for example TSS or Normalized Power).
   - No medical claims: training and wellness insights only; keep the disclaimer in the footer and the legal notice.
