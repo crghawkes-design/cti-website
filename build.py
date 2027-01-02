@@ -124,6 +124,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, nav_current=None):
     <div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="22" height="22">{NAME}</a>
       <p>Your rides, recovery and sleep in one clear picture, on your own Mac.<br>{e(STATUS)}</p></div>
     <div><h4>Product</h4><ul><li><a href="/features/">Features</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/sources/">Data sources</a></li><li><a href="/faq/">FAQ</a></li></ul></div>
+    <div><h4>Guides</h4><ul>{"".join(f'<li><a href="{t["path"]}">{e(t["nav"])}</a></li>' for t in TOPICS)}</ul></div>
     <div><h4>Company</h4><ul><li><a href="/about/">About</a></li><li><a href="mailto:{EMAIL}">Contact</a></li></ul></div>
     <div><h4>Legal</h4><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/legal/">Legal notice and terms</a></li></ul></div>
   </div>
@@ -641,9 +642,134 @@ def legal():
                           body, None, [("/legal/", "Legal notice")]))
 
 
+# ---------- topic pages: one question each, in the words riders search with ----------
+# Each claim is what CTI 2.3 does (checked against the app); no medical or comparative claims, no other companies' metric names.
+TOPICS = [
+    {"path": "/garmin-data-on-mac/", "nav": "Garmin data on a Mac", "img": "window",
+     "title": "Your Garmin data on a Mac, in one clear picture",
+     "desc": "CTI is a Mac app that downloads your rides, sleep, HRV and health data from Garmin Connect to your own Mac and explains what they mean for today's training.",
+     "eyebrow": "Garmin data on a Mac", "h1": "Your Garmin data,<br><span class=\"muted\">on your Mac.</span>",
+     "lead": "CTI downloads your rides and health data from Garmin Connect, signed in with your own Garmin account, and keeps them in a folder on your Mac. Then it shows what they mean for today's training.",
+     "points": ["Rides and other activities, sleep, HRV, resting heart rate, stress, Body Battery, weight and VO2 max",
+                "Every activity and every day's health figures in one calendar, all years",
+                "After the first refresh, only new data is fetched; refresh by hand or on a schedule"],
+     "sections": [
+         ("What CTI does with it", "Each page starts with its answer, against your own normal: today's session and the reading that decided it, whether your training is productive or straining you, and what holds your sleep score back. Every ride sits beside your usual for that kind of ride, with the next morning's HRV, resting heart rate and sleep."),
+         ("Where it's kept", "Your data is stored in a folder you choose, on your Mac or an external drive. Your Garmin access key is kept in the macOS Keychain. CTI never changes anything in your Garmin account: it only reads."),
+     ],
+     "faq": [("Does CTI change anything in Garmin Connect?", "No. CTI only reads your data. Plans, notes and edits you make stay in CTI on your Mac."),
+             ("Do I need a Garmin device?", "For now, yes: CTI is built around Garmin Connect, which provides both your rides and your recovery data. More sources are on the way."),
+             ("Which Mac do I need?", "A Mac with Apple silicon or an Intel processor and a recent version of macOS. Everything CTI needs is included in the app.")]},
+
+    {"path": "/hrv-for-cyclists/", "nav": "HRV for cyclists", "img": "hrvstatus", "img2": "recovery",
+     "title": "HRV for cyclists: your readings against your own range",
+     "desc": "An HRV app for cyclists on the Mac: CTI sets last night's HRV, resting heart rate and sleep against the range they usually sit in for you, beside your training.",
+     "eyebrow": "HRV for cyclists", "h1": "Your HRV,<br><span class=\"muted\">against your own range.</span>",
+     "lead": "HRV varies a lot from one rider to the next, so an average tells you little. CTI sets each night's reading against the range it usually sits in for you, next to the training that came before it.",
+     "points": ["Your 7-day HRV average against your usual range, over months or years",
+                "Last night's HRV, resting heart rate and sleep, each against your own range",
+                "Stress, Body Battery, intensity minutes and steps on the same dates"],
+     "sections": [
+         ("Why your own range", "What counts as a normal HRV for you depends on you: your age, your fitness and how you measure. So CTI works out your usual range from your own history, and points out the nights outside it, rather than comparing you with other riders."),
+         ("Read beside your training", "HRV makes more sense next to what you did. CTI puts it beside your training load, your sleep and your own notes, including days you were ill or injured, and shows what hard and stressful days go with in your own data. Daily guidance takes last night's readings into account when it suggests today's session."),
+         ("Patterns, not diagnoses", "CTI shows patterns in your own data. It isn't a medical device and doesn't diagnose anything. If you feel unwell, rest and talk to a doctor."),
+     ],
+     "faq": [("Where do the HRV readings come from?", "From your Garmin device's overnight readings, downloaded from Garmin Connect to your Mac."),
+             ("Is a low HRV reading bad?", "Not on its own. One night outside your range can follow a hard day, a short night or a late meal. CTI shows where a reading sits against your own range and what it goes with in your history; it doesn't diagnose anything.")]},
+
+    {"path": "/training-for-an-event/", "nav": "Training for an event", "img": "plan",
+     "title": "Training for a cycling event: a plan that builds to your day",
+     "desc": "Getting fit for a gran fondo, sportive or race: CTI plans each week's training load up to your event, with recovery weeks and an easy last week, from your own fitness.",
+     "eyebrow": "Training for an event", "h1": "Arrive at your event<br><span class=\"muted\">in shape.</span>",
+     "lead": "Pick the gran fondo, sportive, race or trip you're training for, and the fitness you want on the day. CTI works out how much training each week needs, from where your fitness is now.",
+     "points": ["Each week's load up to the event, with a lighter week every fourth week and an easy last week or two",
+                "Where your fitness goes on the way, and where it would go if you stopped",
+                "The plan follows the event's date if it moves"],
+     "sections": [
+         ("From your fitness now", "CTI starts from your own training history, not a template. It shows where your fitness is heading at your usual week, and what the plan changes, so you can see whether your goal for the day is within reach."),
+         ("Each day on the way", "Daily guidance suggests today's session from your plan and how you are today: your HRV, sleep and form. Plan workouts from a library of 79, 30 of them from published studies, and drag them to another day when life gets in the way."),
+         ("Your year's goals too", "Set distance and climbing goals by month and for the year, and see whether you're ahead or behind, and by how much a week."),
+     ],
+     "faq": [("Does CTI write my workouts for me?", "CTI works out the load for each week and suggests a session each day. You choose the workouts, from the library or your own, and can download a planned workout as a file for your device."),
+             ("Can I plan for more than one event?", "You can add all your events to the calendar. The plan builds to the one you choose.")]},
+
+    {"path": "/understand-your-cycling-data/", "nav": "Understand your cycling data", "img": "ride",
+     "title": "Understand your cycling data: what your rides, sleep and HRV say",
+     "desc": "What does your cycling data tell you? CTI brings your rides, recovery and sleep into one picture on your Mac and explains each figure against your own normal.",
+     "eyebrow": "Understand your cycling data", "h1": "What your data<br><span class=\"muted\">is telling you.</span>",
+     "lead": "Your watch, bike computer and apps each show a slice of your data. CTI brings it together on your Mac, and starts each page with its answer: what to ride today, whether your training is working, and what holds your sleep back.",
+     "points": ["Each ride against your usual for that kind of ride, once CTI has 5 similar ones from the 90 days before",
+                "Planned against completed, best efforts, how it felt and how hard it was",
+                "The next morning's HRV, resting heart rate and sleep against your usual range"],
+     "sections": [
+         ("Against your own normal", "A figure means more next to your usual. CTI compares you with yourself, from your own history, rather than with an average rider: your power on a similar ride, your HRV on a normal night, your training in a normal week."),
+         ("All your data, each ride once", "Rides, health data, plans and notes come together in one calendar and one set of totals. When the same ride reaches two services, CTI counts it once, so your hours, distances and goals are right."),
+         ("The reason behind each answer", "Where CTI makes a call, such as today's session or your training status, it shows the readings it looked at and the one that decided it. Where it points to a pattern, it's an association in your own data, shown only when there's enough data on both sides."),
+     ],
+     "faq": [("Which data does CTI bring together?", "Rides and other activities, sleep, HRV, resting heart rate, stress, weight and VO2 max from Garmin Connect, and weather for your outdoor rides. You can add plans, notes, events and sick days yourself."),
+             ("Is my data uploaded anywhere?", "No. It's downloaded from each service straight to a folder on your Mac. If you use the optional Virtual coach, a summary is sent to the AI provider you connect, after you've seen it and agreed.")]},
+
+    {"path": "/training-load/", "nav": "Training load", "img": "load",
+     "title": "Cycling training load: fitness, fatigue and form",
+     "desc": "A cycling training load app for the Mac: fitness, fatigue and form from every session, your training status, and whether your mix of easy and hard riding is balanced.",
+     "eyebrow": "Training load", "h1": "Is your training<br><span class=\"muted\">working?</span>",
+     "lead": "CTI works out the load of every session from power or heart rate, and turns it into your fitness, fatigue and form, and a training status: productive, maintaining, recovery, strained and more.",
+     "points": ["Fitness, fatigue and form, and where your fitness goes at your usual week, or if you stop",
+                "Training status from your load, HRV and VO2 max trend",
+                "Your mix of easy, hard and very hard riding over four weeks, against the usual target"],
+     "sections": [
+         ("How it's worked out", "Fitness is your average daily load over about six weeks, fatigue over about one week, and form is the difference between them: the widely used chronic and acute load model. Training status adds how hard your recent week was against your fitness, your HRV status and your VO2 max trend. It's CTI's own estimate."),
+         ("What to do with it", "Training checks put your load, recovery, intensity, strength and weight each against its target, with where the target comes from, and show the one most worth changing first. Daily guidance uses your form when it suggests today's session."),
+     ],
+     "faq": [("Does CTI need a power meter?", "No. Where a ride has no power, CTI works out its load from heart rate."),
+             ("Is CTI's training status the same as my device's?", "It's CTI's own estimate, worked out from your data on your Mac, so it can differ from what your device shows.")]},
+
+    {"path": "/ai-cycling-coach/", "nav": "AI cycling coach", "img": "coach",
+     "title": "An AI cycling coach that knows your training",
+     "desc": "CTI's optional Virtual coach: ask an AI model, on your own account, about your training, a ride or a plan, and add its plan to your calendar. You see what's sent first.",
+     "eyebrow": "AI cycling coach", "h1": "A Virtual coach<br><span class=\"muted\">that knows your training.</span>",
+     "lead": "Ask what to ride today, have a ride reviewed, or get a plan for the coming weeks. CTI's optional Virtual coach answers from a summary of your own data, using an AI model on your own account.",
+     "points": ["See what a proposed plan does to your fitness and form before you add it",
+                "Add the plan to your calendar in one click, with Undo",
+                "Conversations are saved only on your Mac"],
+     "sections": [
+         ("Your account, your choice", "The Virtual coach is optional. You connect an AI provider with your own account and pay it directly; CTI doesn't charge for it. If you never connect one, nothing is sent."),
+         ("You see what's sent first", "Before your first message, CTI shows you exactly what it will send and asks you to agree, and asks again if that changes or you change provider. The summary covers your profile, recent sleep, HRV and training, your last ride, your plans and your goals. Titles and comments are sent as you wrote them. The full list is in the privacy policy."),
+         ("A coach, not a doctor", "The coach gives training suggestions from your data. It isn't medical advice."),
+     ],
+     "faq": [("Which AI providers can I use?", "You can connect through CTI's Connect button, or paste an API key from one of the providers CTI lists. If you use the Connect button, CTI asks the service it connects you through to use only AI providers that don't collect what you send."),
+             ("Do you see my conversations?", "No. We don't receive what you send or the answers. Conversations are saved only in your data folder on your Mac.")]},
+]
+
+
+def topic(t):
+    shot2 = f'<div class="row flip reveal"><div><h3>Last night, against your usual.</h3><p class="lead">HRV, sleep and resting heart rate, each against the range it usually sits in for you.</p></div><div class="shot">{pic(t["img2"], "Last night against your usual range")}</div></div>' if t.get("img2") else ""
+    secs = "".join(f"<h2>{e(h)}</h2><p>{e(p)}</p>" for h, p in t["sections"])
+    body = f"""
+<section class="page-head"><div class="narrow reveal">
+  <p class="eyebrow">{e(t["eyebrow"])}</p><h1>{t["h1"]}</h1>
+  <p class="lead">{e(t["lead"])}</p>
+</div></section>
+<section><div class="wrap">
+<div class="row reveal">
+  <div><ul>{''.join(f'<li>{e(x)}</li>' for x in t["points"])}</ul><p><a href="/features/">See every feature</a></p></div>
+  <div class="shot">{pic(t["img"], t["title"], eager=True)}</div>
+</div>{shot2}
+</div></section>
+<section class="alt"><div class="prose reveal">{secs}</div></section>
+<section><div class="narrow reveal">
+  <h2>Questions</h2>
+  <div class="faq">{faq_html(t["faq"])}</div>
+  <p class="note">More about CTI: {" · ".join(f'<a href="{o["path"]}">{e(o["nav"])}</a>' for o in TOPICS if o is not t)}</p>
+</div></section>
+{CONTACT}"""
+    write(t["path"], page(t["path"], t["title"], t["desc"], body, [faq_schema(t["faq"])], [(t["path"], t["nav"])]))
+
+
 def extras():
-    pages = ["/", "/why-cti/", "/features/", "/how-it-works/", "/sources/", "/about/", "/faq/", "/privacy/", "/legal/"]
-    sm = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{UPDATED}</lastmod><priority>{'1.0' if p == '/' else '0.8' if p in pages[1:6] else '0.3'}</priority></url>\n" for p in pages)
+    guides = [t["path"] for t in TOPICS]
+    pages = ["/", "/why-cti/", "/features/", "/how-it-works/", "/sources/", "/about/", "/faq/", "/privacy/", "/legal/"] + guides
+    sm = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{UPDATED}</lastmod><priority>{'1.0' if p == '/' else '0.8' if p in pages[1:6] else '0.7' if p in guides else '0.3'}</priority></url>\n" for p in pages)
     open(os.path.join(OUT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
     # search engines and AI assistants are welcome: the site is public information about the app
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\n"
@@ -675,7 +801,9 @@ Key facts:
 - [FAQ]({SITE}/faq/)
 - [Privacy policy]({SITE}/privacy/)
 - [Legal notice and terms]({SITE}/legal/)
-"""
+
+## Guides
+""" + "".join(f"- [{t['nav']}]({SITE}{t['path']}): {t['desc']}\n" for t in TOPICS)
     open(os.path.join(OUT, "llms.txt"), "w").write(llms)
     open(os.path.join(OUT, "CNAME"), "w").write(SITE.split("//")[1] + "\n")
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
@@ -698,6 +826,8 @@ if __name__ == "__main__":
     shutil.copy(os.path.join(HERE, "src/site.css"), os.path.join(OUT, "assets/css/site.css"))
     shutil.copy(os.path.join(HERE, "src/site.js"), os.path.join(OUT, "assets/js/site.js"))
     sizes()
+    for t in TOPICS:
+        topic(t)
     for f in (home, why, features, how, sources, about, faq, privacy, legal, extras):
         f()
     print("built", OUT)

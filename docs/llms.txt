@@ -22,3 +22,11 @@ Key facts:
 - [FAQ](https://consolidatedtraininginsights.com/faq/)
 - [Privacy policy](https://consolidatedtraininginsights.com/privacy/)
 - [Legal notice and terms](https://consolidatedtraininginsights.com/legal/)
+
+## Guides
+- [Garmin data on a Mac](https://consolidatedtraininginsights.com/garmin-data-on-mac/): CTI is a Mac app that downloads your rides, sleep, HRV and health data from Garmin Connect to your own Mac and explains what they mean for today's training.
+- [HRV for cyclists](https://consolidatedtraininginsights.com/hrv-for-cyclists/): An HRV app for cyclists on the Mac: CTI sets last night's HRV, resting heart rate and sleep against the range they usually sit in for you, beside your training.
+- [Training for an event](https://consolidatedtraininginsights.com/training-for-an-event/): Getting fit for a gran fondo, sportive or race: CTI plans each week's training load up to your event, with recovery weeks and an easy last week, from your own fitness.
+- [Understand your cycling data](https://consolidatedtraininginsights.com/understand-your-cycling-data/): What does your cycling data tell you? CTI brings your rides, recovery and sleep into one picture on your Mac and explains each figure against your own normal.
+- [Training load](https://consolidatedtraininginsights.com/training-load/): A cycling training load app for the Mac: fitness, fatigue and form from every session, your training status, and whether your mix of easy and hard riding is balanced.
+- [AI cycling coach](https://consolidatedtraininginsights.com/ai-cycling-coach/): CTI's optional Virtual coach: ask an AI model, on your own account, about your training, a ride or a plan, and add its plan to your calendar. You see what's sent first.
