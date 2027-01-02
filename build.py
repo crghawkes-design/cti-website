@@ -420,9 +420,18 @@ def features():
           "Plan one as it is, or copy it to your library and change the copy",
           "Download a planned workout as a file for your device"]),
     ]
+    # Features rows that have a guide page link to it
+    guide = {"hrvstatus": ("/hrv-for-cyclists/", "More about HRV for cyclists"),
+             "plan": ("/training-for-an-event/", "More about training for an event"),
+             "load": ("/training-load/", "More about training load"),
+             "coach": ("/ai-cycling-coach/", "More about the AI cycling coach"),
+             "ride": ("/understand-your-cycling-data/", "More about understanding your cycling data")}
+
+    def more(im):
+        return f'<p><a href="{guide[im][0]}">{e(guide[im][1])}</a></p>' if im in guide else ""
     blocks = "".join(f"""
 <div class="row{' flip' if i % 2 else ''} reveal">
-  <div><p class="eyebrow">{e(t)}</p><h3>{e(h)}</h3><ul>{''.join(f'<li>{e(x)}</li>' for x in pts)}</ul></div>
+  <div><p class="eyebrow">{e(t)}</p><h3>{e(h)}</h3><ul>{''.join(f'<li>{e(x)}</li>' for x in pts)}</ul>{more(im)}</div>
   <div class="shot">{pic(im, t)}</div>
 </div>""" for i, (im, t, h, pts) in enumerate(rows))
     body = f"""
@@ -502,7 +511,7 @@ def sources():
   <p class="lead">CTI works with the services you already use, signed in with your own accounts. You choose which ones; each can be turned off at any time.</p>
 </div></section>
 <section><div class="wrap"><div class="sources" style="margin-top:0">{cards}</div>
-  <div class="narrow"><p class="note reveal">More sources are on the way. {NAME} is an independent app. It isn't affiliated with, endorsed by or sponsored by any of the services it connects to, and their names are trademarks of their owners.</p></div>
+  <div class="narrow"><p class="reveal"><a href="/garmin-data-on-mac/">More about your Garmin data on a Mac</a></p><p class="note reveal">More sources are on the way. {NAME} is an independent app. It isn't affiliated with, endorsed by or sponsored by any of the services it connects to, and their names are trademarks of their owners.</p></div>
 </div></section>
 <section class="alt center"><div class="narrow reveal">
   <h2>Each ride, counted once.</h2>
