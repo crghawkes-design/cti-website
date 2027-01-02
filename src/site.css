@@ -157,7 +157,7 @@ section.alt .source { border-color: transparent; }
 /* footer */
 footer { background: var(--bg2); color: var(--ink2); font-size: 12px; line-height: 1.5; padding: 40px 22px 28px; letter-spacing: -0.01em; }
 footer .wrap { max-width: var(--wide); }
-.fcols { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.fcols { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
 .fcols h4 { color: var(--ink); font-size: 12px; font-weight: 600; margin: 0 0 10px; } .fcols ul { list-style: none; margin: 0; padding: 0; } .fcols li + li { margin-top: 8px; }
 .fcols a { color: var(--ink2); } .fcols a:hover { color: var(--ink); }
 .fine { padding-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
