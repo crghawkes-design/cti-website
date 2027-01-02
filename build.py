@@ -98,7 +98,7 @@ def page(path, title, desc, body, schema=None, crumbs=None, nav_current=None):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/assets/img/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The CTI dashboard on a Mac: readiness today, this week's riding and the latest ride">
+<meta property="og:image:alt" content="The CTI overview on a Mac: today's session, and where your fitness is going up to your next event">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -439,7 +439,7 @@ def features():
   </div>
 </div></section>
 {CONTACT}"""
-    write("/features/", page("/features/", "Features: readiness, sleep and training insights", "Daily guidance, a plan to your event, an optional Virtual coach, ride analysis, training status, sleep drivers, fitness age, goals, gear, calendar and a workout library.",
+    write("/features/", page("/features/", "Features: daily guidance, training and sleep insights", "Daily guidance, a plan to your event, an optional Virtual coach, ride analysis, training status, sleep drivers, fitness age, goals, gear, calendar and a workout library.",
                              body, [app()], [("/features/", "Features")], "/features/"))
 
 
